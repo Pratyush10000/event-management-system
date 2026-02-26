@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maintenance Menu</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:85%;
+   margin:50px auto;
+}
+
+.panel{
+   background:white;
+   padding:30px;
+   border-radius:14px;
+   box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.top{
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+}
+
+.btn{
+   padding:10px 24px;
+   border:none;
+   border-radius:8px;
+   text-decoration:none;
+   font-size:14px;
+   cursor:pointer;
+   color:white;
+}
+
+.home{ background:#4b5563; }
+.logout{ background:#dc2626; }
+
+h2{
+   text-align:center;
+   margin-top:20px;
+}
+
+.grid{
+   margin-top:40px;
+   display:grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap:30px;
+}
+
+.card{
+   background:#f9fafb;
+   padding:25px;
+   border-radius:12px;
+   text-align:center;
+   box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card a{
+   display:block;
+   margin:10px 0;
+   padding:10px;
+   background:#2563eb;
+   color:white;
+   text-decoration:none;
+   border-radius:8px;
+   transition:.2s;
+}
+
+.card a:hover{
+   opacity:.9;
+   transform:translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="panel">
+
+   <div class="top">
+      <a href="/admin/dashboard" class="btn home">Home</a>
+      <a href="/logout" class="btn logout">Logout</a>
+   </div>
+
+   <h2>Maintenance Menu</h2>
+
+   <div class="grid">
+
+      <div class="card">
+         <h3>User Management</h3>
+         <a href="/admin/maintain-user">Maintain User</a>
+      </div>
+
+      <div class="card">
+         <h3>Vendor Management</h3>
+         <a href="/admin/maintain-vendor">Maintain Vendor</a>
+      </div>
+
+      <div class="card">
+         <h3>Add Membership</h3>
+         <a href="/admin/membership/add">Add Membership</a>
+      </div>
+
+      <div class="card">
+         <h3>Update Membership</h3>
+         <a href="/admin/membership/update">Update Membership</a>
+      </div>
+
+   </div>
+
+</div>
+</div>
+
+</body>
+</html>

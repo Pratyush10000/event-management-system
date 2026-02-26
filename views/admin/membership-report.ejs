@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Membership Report</title>
+<style>
+body{margin:0;font-family:'Segoe UI';background:#f4f6f9;}
+.container{width:85%;margin:40px auto;}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 6px 15px rgba(0,0,0,0.08);}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:12px;border-bottom:1px solid #eee;}
+th{background:#2563eb;color:white;}
+.status-active{color:green;font-weight:bold;}
+.status-expired{color:orange;font-weight:bold;}
+.status-cancelled{color:red;font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+
+<h2>Membership Report</h2>
+
+<table>
+<tr>
+   <th>Membership No</th>
+   <th>User</th>
+   <th>Start Date</th>
+   <th>Expiry Date</th>
+   <th>Status</th>
+</tr>
+
+<% memberships.forEach(function(m){ %>
+<tr>
+   <td><%= m.membershipNo %></td>
+   <td><%= m.userId %></td>
+   <td><%= m.startDate ? new Date(m.startDate).toDateString() : "-" %></td>
+   <td><%= m.expiryDate ? new Date(m.expiryDate).toDateString() : "-" %></td>
+   <td class="
+      <%= 
+         m.status === 'Active' ? 'status-active' :
+         m.status === 'Expired' ? 'status-expired' :
+         'status-cancelled'
+      %>">
+      <%= m.status %>
+   </td>
+</tr>
+<% }) %>
+
+</table>
+
+<br>
+<a href="/admin/reports">Back</a>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:80%;
+   margin:40px auto;
+}
+
+.card{
+   background:white;
+   padding:25px;
+   border-radius:14px;
+   box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.cart-item{
+   display:flex;
+   align-items:center;
+   justify-content:space-between;
+   background:#f9fafb;
+   padding:15px;
+   border-radius:10px;
+   margin-bottom:15px;
+}
+
+.item-info{
+   display:flex;
+   align-items:center;
+   gap:15px;
+}
+
+.item-info img{
+   width:80px;
+   height:80px;
+   object-fit:cover;
+   border-radius:8px;
+}
+
+.total{
+   font-size:18px;
+   font-weight:600;
+   margin-top:20px;
+   text-align:right;
+}
+
+button{
+   padding:8px 14px;
+   border:none;
+   border-radius:6px;
+   cursor:pointer;
+   background:#dc2626;
+   color:white;
+}
+
+.checkout{
+   display:inline-block;
+   margin-top:20px;
+   padding:10px 20px;
+   background:#2563eb;
+   color:white;
+   text-decoration:none;
+   border-radius:8px;
+}
+
+.back{
+   margin-left:15px;
+   text-decoration:none;
+   color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Your Cart</h2>
+
+<% if(cartItems.length === 0){ %>
+
+   <p>Your cart is empty 🛒</p>
+
+   <% if(selectedVendor){ %>
+      <a href="/user/products/<%= selectedVendor %>">Back to Products</a>
+   <% } else { %>
+      <a href="/user/vendors">Back to Vendors</a>
+   <% } %>
+
+<% } else { %>
+
+   <% let grandTotal = 0; %>
+
+   <% cartItems.forEach(item => { %>
+
+      <% let itemTotal = item.productId.price * item.quantity; %>
+      <% grandTotal += itemTotal; %>
+
+      <div class="cart-item">
+
+         <div class="item-info">
+
+            <% if(item.productId.image){ %>
+               <img src="<%= item.productId.image %>">
+            <% } %>
+
+            <div>
+               <p><b><%= item.productId.name %></b></p>
+               <p>₹<%= item.productId.price %> × <%= item.quantity %></p>
+               <p><b>Total: ₹<%= itemTotal %></b></p>
+            </div>
+
+         </div>
+
+         <form method="POST" action="/user/remove-cart/<%= item._id %>">
+            <button type="submit">Remove</button>
+         </form>
+
+      </div>
+
+   <% }) %>
+
+   <div class="total">
+      Grand Total: ₹<%= grandTotal %>
+   </div>
+
+   <a href="/user/checkout" class="checkout">Proceed To Checkout</a>
+
+   <% if(selectedVendor){ %>
+      <a href="/user/products/<%= selectedVendor %>" class="back">Back</a>
+   <% } else { %>
+      <a href="/user/vendors" class="back">Back</a>
+   <% } %>
+
+<% } %>
+
+</div>
+</div>
+
+</body>
+</html>

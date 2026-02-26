@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:85%;
+   margin:40px auto;
+}
+
+.card{
+   background:white;
+   padding:25px;
+   border-radius:14px;
+   box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.grid{
+   display:grid;
+   grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+   gap:20px;
+   margin-top:20px;
+}
+
+.product-box{
+   background:#f9fafb;
+   padding:15px;
+   border-radius:12px;
+   text-align:center;
+   box-shadow:0 4px 10px rgba(0,0,0,0.05);
+   transition:0.2s;
+}
+
+.product-box:hover{
+   transform:translateY(-3px);
+}
+
+.product-box img{
+   width:100%;
+   height:180px;
+   object-fit:cover;
+   border-radius:10px;
+}
+
+.price{
+   font-size:18px;
+   font-weight:600;
+   margin:10px 0;
+}
+
+button{
+   padding:8px 16px;
+   border:none;
+   border-radius:6px;
+   background:#2563eb;
+   color:white;
+   cursor:pointer;
+}
+
+button:hover{
+   opacity:.9;
+}
+
+.back{
+   display:inline-block;
+   margin-top:20px;
+   text-decoration:none;
+   color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Products</h2>
+
+<% if(products.length === 0){ %>
+
+   <p>No products available.</p>
+
+<% } else { %>
+
+<div class="grid">
+
+<% products.forEach(product => { %>
+
+   <div class="product-box">
+
+      <% if(product.image){ %>
+         <img src="<%= product.image %>">
+      <% } %>
+
+      <h3><%= product.name %></h3>
+
+      <div class="price">₹<%= product.price %></div>
+
+      <form method="POST" action="/user/add-to-cart/<%= product._id %>">
+
+   <input type="number" 
+          name="quantity" 
+          value="1" 
+          min="1" 
+          style="width:70px; padding:5px;">
+
+   <button type="submit">Add To Cart</button>
+
+</form>
+
+   </div>
+
+<% }) %>
+
+</div>
+
+<% } %>
+
+<a href="/user/vendors" class="back">← Back to Vendors</a>
+
+</div>
+</div>
+
+</body>
+</html>

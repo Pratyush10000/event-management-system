@@ -1,0 +1,31 @@
+<h2>Product Status Update</h2>
+
+<% products.forEach(product => { %>
+
+<p>
+   <b><%= product.name %></b> - ₹<%= product.price %>
+</p>
+
+<p>Current Status: <%= product.status %></p>
+
+<form method="POST" action="/vendor/update-status/<%= product._id %>">
+
+<input type="radio" name="status" value="Received" checked> Received
+
+<input type="radio" name="status" value="Ready for Shipping">
+Ready for Shipping
+
+<input type="radio" name="status" value="Out for Delivery">
+Out for Delivery
+
+<br><br>
+
+<button>Update Status</button>
+
+</form>
+
+<hr>
+
+<% }) %>
+
+<a href="/vendor/dashboard">Back</a>

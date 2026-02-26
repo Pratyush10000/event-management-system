@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Membership</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:60%;
+   margin:60px auto;
+}
+
+.card{
+   background:white;
+   padding:30px;
+   border-radius:14px;
+   box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+h2{
+   text-align:center;
+   margin-bottom:30px;
+}
+
+input, select{
+   width:100%;
+   padding:12px;
+   margin:10px 0;
+   border:1px solid #ddd;
+   border-radius:8px;
+}
+
+button{
+   width:100%;
+   padding:12px;
+   background:#2563eb;
+   color:white;
+   border:none;
+   border-radius:8px;
+   cursor:pointer;
+   font-size:15px;
+}
+
+button:hover{
+   opacity:.9;
+}
+
+.radio-group{
+   margin:15px 0;
+}
+
+.radio-group{
+   margin:20px 0;
+}
+
+.radio-option{
+   display:flex;
+   align-items:center;
+   gap:10px;
+   margin-bottom:12px;
+   font-size:15px;
+   cursor:pointer;
+}
+
+.radio-option input[type="radio"]{
+   width:16px;
+   height:16px;
+   cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Add Membership</h2>
+
+<form method="POST" action="/admin/membership/add">
+
+<select name="userId" required>
+   <option value="">Select User</option>
+   <% users.forEach(function(user){ %>
+      <option value="<%= user._id %>">
+         <%= user.name %> - <%= user.email %>
+      </option>
+   <% }) %>
+</select>
+
+<input name="membershipNo" placeholder="Membership Number" required>
+
+<div class="radio-group">
+
+   <div class="radio-option">
+      <input type="radio" id="six" name="duration" value="6 months" checked>
+      <label for="six">6 Months</label>
+   </div>
+
+   <div class="radio-option">
+      <input type="radio" id="one" name="duration" value="1 year">
+      <label for="one">1 Year</label>
+   </div>
+
+   <div class="radio-option">
+      <input type="radio" id="two" name="duration" value="2 years">
+      <label for="two">2 Years</label>
+   </div>
+
+</div>
+
+<button>Add Membership</button>
+
+</form>
+
+<br>
+<a href="/admin/maintenance">Back</a>
+
+</div>
+</div>
+
+</body>
+</html>

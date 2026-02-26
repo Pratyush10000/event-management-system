@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maintain Vendor</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:85%;
+   margin:40px auto;
+}
+
+.panel{
+   background:white;
+   padding:30px;
+   border-radius:14px;
+   box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.top{
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+}
+
+.btn{
+   padding:10px 20px;
+   border:none;
+   border-radius:8px;
+   text-decoration:none;
+   color:white;
+   font-size:14px;
+   cursor:pointer;
+   margin-top:8px;
+}
+
+.home{ background:#4b5563; }
+.logout{ background:#dc2626; }
+.primary{ background:#2563eb; }
+.danger{ background:#dc2626; }
+
+.title{
+   text-align:center;
+   margin:20px 0 30px 0;
+}
+
+.grid{
+   display:flex;
+   gap:40px;
+   flex-wrap:wrap;
+}
+
+.card{
+   flex:1;
+   min-width:320px;
+   background:#f9fafb;
+   padding:20px;
+   border-radius:12px;
+   box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+h3{
+   margin-top:0;
+   color:#1f2937;
+}
+
+input, select{
+   width:100%;
+   padding:10px;
+   margin:8px 0;
+   border:1px solid #ddd;
+   border-radius:8px;
+}
+
+.vendor-list{
+   margin-top:40px;
+}
+
+.vendor-item{
+   background:#f3f4f6;
+   padding:18px;
+   border-radius:10px;
+   margin-bottom:15px;
+}
+
+.status-active{
+   color:green;
+   font-weight:bold;
+}
+
+.status-inactive{
+   color:red;
+   font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="panel">
+
+   <div class="top">
+      <a href="/admin/dashboard" class="btn home">Home</a>
+      <a href="/logout" class="btn logout">Logout</a>
+   </div>
+
+   <h2 class="title">Maintain Vendor</h2>
+
+   <!-- ADD VENDOR -->
+   <div class="grid">
+
+      <div class="card">
+         <h3>Add Vendor</h3>
+
+         <form action="/admin/maintain-vendor/add" method="POST">
+
+            <input type="text" name="name" placeholder="Vendor Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <select name="category" required>
+               <option value="">Select Category</option>
+               <option value="Catering">Catering</option>
+               <option value="Florist">Florist</option>
+               <option value="Decoration">Decoration</option>
+               <option value="Lighting">Lighting</option>
+            </select>
+
+            <input type="text" name="contact" placeholder="Contact Number" required>
+
+            <button type="submit" class="btn primary">Add Vendor</button>
+
+         </form>
+      </div>
+
+   </div>
+
+   <!-- VENDOR LIST -->
+   <div class="vendor-list">
+      <h3>Vendor List</h3>
+
+      <% if(vendors.length === 0){ %>
+         <p>No vendors available.</p>
+      <% } else { %>
+
+         <% vendors.forEach(function(v){ %>
+
+            <div class="vendor-item">
+
+               <p><b>Name:</b> <%= v.name %></p>
+               <p><b>Email:</b> <%= v.email %></p>
+               <p><b>Category:</b> <%= v.category %></p>
+
+               <p>
+                  <b>Status:</b>
+                  <% if(v.isActive){ %>
+                     <span class="status-active">Active</span>
+                  <% } else { %>
+                     <span class="status-inactive">Inactive</span>
+                  <% } %>
+               </p>
+
+               <% if(v.isActive){ %>
+                  <form method="POST" action="/admin/vendor/deactivate/<%= v._id %>">
+                     <button type="submit" class="btn danger">
+                        Deactivate Vendor
+                     </button>
+                  </form>
+               <% } else { %>
+                  <form method="POST" action="/admin/vendor/activate/<%= v._id %>">
+                     <button type="submit" class="btn primary">
+                        Activate Vendor
+                     </button>
+                  </form>
+               <% } %>
+
+            </div>
+
+         <% }) %>
+
+      <% } %>
+
+   </div>
+
+</div>
+</div>
+
+</body>
+</html>

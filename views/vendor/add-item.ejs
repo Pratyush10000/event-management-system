@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Item</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:600px;
+   margin:70px auto;
+}
+
+.card{
+   background:white;
+   padding:40px;
+   border-radius:16px;
+   box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.top{
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+   margin-bottom:25px;
+}
+
+h2{
+   margin:0;
+   color:#1f2937;
+}
+
+.logout{
+   background:#dc2626;
+   color:white;
+   padding:8px 18px;
+   border-radius:8px;
+   text-decoration:none;
+   font-size:14px;
+}
+
+input{
+   width:100%;
+   padding:12px;
+   margin:12px 0;
+   border:1px solid #ddd;
+   border-radius:8px;
+   font-size:14px;
+}
+
+button{
+   width:100%;
+   padding:12px;
+   background:#2563eb;
+   color:white;
+   border:none;
+   border-radius:8px;
+   font-weight:bold;
+   cursor:pointer;
+   transition:0.3s;
+}
+
+button:hover{
+   opacity:0.9;
+   transform:translateY(-2px);
+}
+
+.back{
+   display:block;
+   margin-top:15px;
+   text-align:center;
+   color:#2563eb;
+   text-decoration:none;
+   font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+   <div class="top">
+      <h2>Add New Item</h2>
+      <a href="/logout" class="logout">Logout</a>
+   </div>
+
+   <form method="POST" action="/vendor/add-item">
+
+      <input type="text" name="name" placeholder="Item Name" required>
+
+      <input type="number" name="price" placeholder="Price" min="1" required>
+
+      <input type="text" name="image" placeholder="Image URL (optional)">
+
+      <button type="submit">Add Item</button>
+
+   </form>
+
+   <a href="/vendor/dashboard" class="back">Back to Dashboard</a>
+
+</div>
+</div>
+
+</body>
+</html>

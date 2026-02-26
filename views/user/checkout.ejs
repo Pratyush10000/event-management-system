@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:600px;
+   margin:70px auto;
+}
+
+.card{
+   background:white;
+   padding:40px;
+   border-radius:16px;
+   box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.top{
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+   margin-bottom:25px;
+}
+
+h2{
+   margin:0;
+   color:#1f2937;
+}
+
+select{
+   width:100%;
+   padding:12px;
+   margin:15px 0;
+   border:1px solid #ddd;
+   border-radius:8px;
+   font-size:14px;
+}
+
+button{
+   width:100%;
+   padding:12px;
+   background:#2563eb;
+   color:white;
+   border:none;
+   border-radius:8px;
+   font-weight:bold;
+   cursor:pointer;
+   transition:0.3s;
+}
+
+button:hover{
+   opacity:0.9;
+   transform:translateY(-2px);
+}
+
+.back{
+   display:block;
+   margin-top:15px;
+   text-align:center;
+   color:#2563eb;
+   text-decoration:none;
+   font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+   <div class="top">
+      <h2>Checkout</h2>
+   </div>
+
+   <form method="POST" action="/user/checkout">
+
+      <select name="payment" required>
+         <option value="">Select Payment Method</option>
+         <option value="Cash">Cash</option>
+         <option value="UPI">UPI</option>
+      </select>
+
+      <button type="submit">Place Order</button>
+
+   </form>
+
+   <a href="/user/cart" class="back">Back to Cart</a>
+
+</div>
+</div>
+
+</body>
+</html>

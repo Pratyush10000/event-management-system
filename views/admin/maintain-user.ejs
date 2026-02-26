@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maintain User</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:85%;
+   margin:40px auto;
+}
+
+.panel{
+   background:white;
+   padding:30px;
+   border-radius:14px;
+   box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.top{
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+}
+
+.btn{
+   padding:10px 22px;
+   border:none;
+   border-radius:8px;
+   text-decoration:none;
+   color:white;
+   font-size:14px;
+   cursor:pointer;
+}
+
+.home{ background:#4b5563; }
+.logout{ background:#dc2626; }
+.primary{ background:#2563eb; }
+.danger{ background:#dc2626; }
+
+.section{
+   margin-top:35px;
+   display:flex;
+   gap:40px;
+   flex-wrap:wrap;
+}
+
+.card{
+   flex:1;
+   min-width:320px;
+   background:#f9fafb;
+   padding:20px;
+   border-radius:12px;
+   box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+h3{
+   margin-top:0;
+   color:#1f2937;
+}
+
+input, select{
+   width:100%;
+   padding:10px;
+   margin:8px 0;
+   border:1px solid #ddd;
+   border-radius:8px;
+}
+
+button{
+   margin-top:10px;
+   background:#2563eb;
+   color:white;
+   border:none;
+   padding:10px 20px;
+   border-radius:8px;
+   cursor:pointer;
+}
+
+button:hover{
+   opacity:.9;
+}
+
+.user-list{
+   margin-top:40px;
+}
+
+.user-item{
+   background:#f3f4f6;
+   padding:18px;
+   border-radius:10px;
+   margin-bottom:15px;
+}
+
+.status-active{
+   color:green;
+   font-weight:bold;
+}
+
+.status-inactive{
+   color:red;
+   font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="panel">
+
+   <div class="top">
+      <a href="/admin/dashboard" class="btn home">Home</a>
+      <a href="/logout" class="btn logout">Logout</a>
+   </div>
+
+   <h2>Maintain User</h2>
+
+   <div class="section">
+
+      <!-- ADD USER -->
+      <div class="card">
+         <h3>Add User</h3>
+
+         <form action="/admin/maintain-user" method="POST">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="primary">Add User</button>
+         </form>
+      </div>
+
+      <!-- UPDATE USER -->
+      <div class="card">
+         <h3>Update User</h3>
+
+         <% if(users && users.length > 0){ %>
+
+            <form action="/admin/maintain-user/update" method="POST">
+
+               <select name="userId" required>
+                  <option value="">Select User</option>
+                  <% users.forEach(function(user){ %>
+                     <option value="<%= user._id %>">
+                        <%= user.name %> - <%= user.email %>
+                     </option>
+                  <% }) %>
+               </select>
+
+               <input type="text" name="name" placeholder="New Name">
+               <input type="email" name="email" placeholder="New Email">
+               <input type="password" name="password" placeholder="New Password">
+
+               <button type="submit">Update User</button>
+            </form>
+
+         <% } else { %>
+            <p style="color:#6b7280;">No users available to update.</p>
+         <% } %>
+
+      </div>
+
+   </div>
+
+   <!-- USER LIST WITH ACTIVATE / DEACTIVATE -->
+   <div class="user-list">
+      <h3>User List</h3>
+
+      <% if(users && users.length > 0){ %>
+
+         <% users.forEach(function(u){ %>
+
+            <div class="user-item">
+
+               <p><b>Name:</b> <%= u.name %></p>
+               <p><b>Email:</b> <%= u.email %></p>
+
+               <p>
+                  <b>Status:</b>
+                  <% if(u.isActive){ %>
+                     <span class="status-active">Active</span>
+                  <% } else { %>
+                     <span class="status-inactive">Inactive</span>
+                  <% } %>
+               </p>
+
+               <% if(u.isActive){ %>
+                  <form method="POST" action="/admin/user/deactivate/<%= u._id %>">
+                     <button type="submit" class="danger">Deactivate</button>
+                  </form>
+               <% } else { %>
+                  <form method="POST" action="/admin/user/activate/<%= u._id %>">
+                     <button type="submit" class="primary">Activate</button>
+                  </form>
+               <% } %>
+
+            </div>
+
+         <% }) %>
+
+      <% } else { %>
+
+         <p style="color:#6b7280;">No users found.</p>
+
+      <% } %>
+
+   </div>
+
+</div>
+</div>
+
+</body>
+</html>

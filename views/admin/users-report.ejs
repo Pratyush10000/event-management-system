@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Users Report</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:85%;
+   margin:40px auto;
+}
+
+.card{
+   background:white;
+   padding:25px;
+   border-radius:12px;
+   box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+
+h2{
+   margin-bottom:20px;
+}
+
+table{
+   width:100%;
+   border-collapse:collapse;
+}
+
+th, td{
+   padding:12px;
+   text-align:left;
+   border-bottom:1px solid #eee;
+}
+
+th{
+   background:#2563eb;
+   color:white;
+}
+
+tr:hover{
+   background:#f1f5f9;
+}
+
+.empty{
+   text-align:center;
+   padding:20px;
+   color:#6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Users Report</h2>
+
+<% if(users.length > 0){ %>
+
+<table>
+   <tr>
+      <th>Name</th>
+      <th>Email</th>
+   </tr>
+
+   <% users.forEach(function(user){ %>
+      <tr>
+         <td><%= user.name %></td>
+         <td><%= user.email %></td>
+      </tr>
+   <% }) %>
+</table>
+
+<% } else { %>
+
+<p class="empty">No users found.</p>
+
+<% } %>
+
+<br>
+<a href="/admin/reports">Back</a>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Orders Report</title>
+<style>
+body{margin:0;font-family:'Segoe UI';background:#f4f6f9;}
+.container{width:90%;margin:40px auto;}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 6px 15px rgba(0,0,0,0.08);}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:12px;border-bottom:1px solid #eee;}
+th{background:#2563eb;color:white;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+
+<h2>Orders Report</h2>
+
+<table>
+<tr>
+   <th>User</th>
+   <th>Product</th>
+   <th>Quantity</th>
+   <th>Total</th>
+   <th>Status</th>
+</tr>
+
+<% orders.forEach(function(o){ %>
+<tr>
+   <td><%= o.userId?.email %></td>
+   <td><%= o.productId?.name %></td>
+   <td><%= o.quantity %></td>
+   <td>₹<%= o.totalAmount %></td>
+   <td><%= o.status %></td>
+</tr>
+<% }) %>
+
+</table>
+
+<br>
+<a href="/admin/reports">Back</a>
+
+</div>
+</div>
+</body>
+</html>

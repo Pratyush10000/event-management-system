@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reports Module</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:85%;
+   margin:60px auto;
+}
+
+.panel{
+   background:white;
+   padding:40px;
+   border-radius:16px;
+   box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.top{
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+   margin-bottom:30px;
+}
+
+.btn{
+   padding:10px 20px;
+   border:none;
+   border-radius:8px;
+   text-decoration:none;
+   color:white;
+   font-size:14px;
+   cursor:pointer;
+   transition:0.3s;
+}
+
+.home{ background:#4b5563; }
+.logout{ background:#dc2626; }
+
+.title{
+   text-align:center;
+   margin-bottom:40px;
+   color:#1f2937;
+}
+
+.grid{
+   display:grid;
+   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+   gap:25px;
+}
+
+.card{
+   background:#f9fafb;
+   padding:25px;
+   border-radius:12px;
+   text-align:center;
+   box-shadow:0 4px 12px rgba(0,0,0,0.05);
+   transition:0.3s;
+}
+
+.card:hover{
+   transform:translateY(-4px);
+   box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.card a{
+   text-decoration:none;
+   font-weight:bold;
+   color:#2563eb;
+   font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="panel">
+
+   <div class="top">
+      <a href="/admin/dashboard" class="btn home">Dashboard</a>
+      <a href="/logout" class="btn logout">Logout</a>
+   </div>
+
+   <h2 class="title">Reports Module</h2>
+
+   <div class="grid">
+
+      <div class="card">
+         <a href="/admin/reports/users">Users Report</a>
+      </div>
+
+      <div class="card">
+         <a href="/admin/reports/vendors">Vendors Report</a>
+      </div>
+
+      <div class="card">
+         <a href="/admin/reports/memberships">Membership Report</a>
+      </div>
+
+      <div class="card">
+         <a href="/admin/reports/orders">Orders Report</a>
+      </div>
+
+   </div>
+
+</div>
+</div>
+
+</body>
+</html>

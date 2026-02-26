@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vendors Report</title>
+<style>
+body{margin:0;font-family:'Segoe UI';background:#f4f6f9;}
+.container{width:85%;margin:40px auto;}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 6px 15px rgba(0,0,0,0.08);}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:12px;border-bottom:1px solid #eee;}
+th{background:#2563eb;color:white;}
+tr:hover{background:#f1f5f9;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+
+<h2>Vendors Report</h2>
+
+<table>
+<tr>
+   <th>Name</th>
+   <th>Email</th>
+   <th>Category</th>
+   <th>Contact</th>
+</tr>
+
+<% vendors.forEach(function(v){ %>
+<tr>
+   <td><%= v.name %></td>
+   <td><%= v.email %></td>
+   <td><%= v.category %></td>
+   <td><%= v.contact %></td>
+</tr>
+<% }) %>
+
+</table>
+
+<br>
+<a href="/admin/reports">Back</a>
+
+</div>
+</div>
+</body>
+</html>

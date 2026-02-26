@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Management System</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:linear-gradient(135deg,#2563eb,#1e3a8a);
+   display:flex;
+   justify-content:center;
+   align-items:center;
+   height:100vh;
+}
+
+.card{
+   background:white;
+   padding:50px;
+   border-radius:16px;
+   box-shadow:0 15px 35px rgba(0,0,0,0.2);
+   text-align:center;
+   width:350px;
+}
+
+h2{
+   margin-bottom:10px;
+   color:#1f2937;
+}
+
+h3{
+   margin-bottom:30px;
+   color:#6b7280;
+   font-weight:normal;
+}
+
+.btn{
+   display:block;
+   width:100%;
+   padding:12px;
+   margin-bottom:15px;
+   text-decoration:none;
+   color:white;
+   border-radius:10px;
+   font-weight:bold;
+   transition:0.3s;
+}
+
+.admin{
+   background:#dc2626;
+}
+
+.vendor{
+   background:#f59e0b;
+}
+
+.user{
+   background:#2563eb;
+}
+
+.btn:hover{
+   transform:translateY(-2px);
+   opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+   <h2>Event Management System</h2>
+   <h3>Select Login Type</h3>
+
+   <a href="/login/admin" class="btn admin">Admin Login</a>
+   <a href="/login/vendor" class="btn vendor">Vendor Login</a>
+   <a href="/login/user" class="btn user">User Login</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Orders</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:85%;
+   margin:60px auto;
+}
+
+.panel{
+   background:white;
+   padding:40px;
+   border-radius:16px;
+   box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.top{
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+   margin-bottom:30px;
+}
+
+h2{
+   margin:0;
+   color:#1f2937;
+}
+
+.back{
+   text-decoration:none;
+   color:#2563eb;
+   font-size:14px;
+}
+
+.order{
+   background:#f9fafb;
+   padding:20px;
+   border-radius:12px;
+   margin-bottom:20px;
+   box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+.order p{
+   margin:5px 0;
+   color:#374151;
+}
+
+.status{
+   font-weight:bold;
+}
+
+.status.Received{ color:#2563eb; }
+.status.Preparing{ color:#f59e0b; }
+.status["Out for Delivery"]{ color:#7c3aed; }
+.status.Delivered{ color:#16a34a; }
+.status.Cancelled{ color:#dc2626; }
+
+.empty{
+   color:#6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="panel">
+
+   <div class="top">
+      <h2>Your Orders</h2>
+      <a href="/user/dashboard" class="back">Back</a>
+   </div>
+
+   <% if(orders.length === 0){ %>
+
+      <p class="empty">No orders placed yet.</p>
+
+   <% } else { %>
+
+      <% orders.forEach(order => { %>
+
+         <div class="order">
+
+            <p><strong>Product:</strong> <%= order.productId.name %></p>
+
+            <p><strong>Total:</strong> ₹<%= order.totalAmount %></p>
+
+            <p>
+               <strong>Status:</strong>
+               <span class="status <%= order.status %>">
+                  <%= order.status %>
+               </span>
+            </p>
+
+         </div>
+
+      <% }) %>
+
+   <% } %>
+
+</div>
+</div>
+
+</body>
+</html>

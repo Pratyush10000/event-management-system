@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Update Membership</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:60%;
+   margin:60px auto;
+}
+
+.card{
+   background:white;
+   padding:30px;
+   border-radius:14px;
+   box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+input{
+   width:100%;
+   padding:10px;
+   margin-top:10px;
+   border-radius:8px;
+   border:1px solid #ddd;
+}
+
+button{
+   padding:10px;
+   border:none;
+   border-radius:8px;
+   cursor:pointer;
+   margin-top:10px;
+   width:100%;
+   color:white;
+   font-weight:600;
+}
+
+.search-btn{
+   background:#2563eb;
+}
+
+.extend{
+   background:#2563eb;
+}
+
+.cancel{
+   background:#dc2626;
+}
+
+.status-active{
+   color:green;
+   font-weight:bold;
+}
+
+.status-expired{
+   color:orange;
+   font-weight:bold;
+}
+
+.status-cancelled{
+   color:red;
+   font-weight:bold;
+}
+
+.message{
+   margin-top:15px;
+   font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Update Membership</h2>
+
+<!-- SEARCH FORM -->
+<form method="POST" action="/admin/membership/search">
+   <input type="text" name="membershipNo" placeholder="Enter Membership Number" required>
+   <button type="submit" class="search-btn">Search</button>
+</form>
+
+<% if(message){ %>
+   <div class="message"><%= message %></div>
+<% } %>
+
+<% if(membership){ %>
+
+   <hr>
+
+   <p><b>Membership No:</b> <%= membership.membershipNo %></p>
+
+   <p>
+      <b>Status:</b>
+      <span class="
+         <%= 
+            membership.status === 'Active' ? 'status-active' :
+            membership.status === 'Expired' ? 'status-expired' :
+            'status-cancelled'
+         %>">
+         <%= membership.status %>
+      </span>
+   </p>
+
+   <p><b>Start Date:</b> <%= new Date(membership.startDate).toDateString() %></p>
+   <p><b>Expiry Date:</b> <%= new Date(membership.expiryDate).toDateString() %></p>
+
+   <form method="POST" action="/admin/membership/update">
+      <input type="hidden" name="membershipNo" value="<%= membership.membershipNo %>">
+
+      <button type="submit" name="action" value="extend" class="extend">
+         Extend 6 Months
+      </button>
+
+      <button type="submit" name="action" value="cancel" class="cancel">
+         Cancel Membership
+      </button>
+   </form>
+
+<% } %>
+
+<br>
+<a href="/admin/maintenance">Back</a>
+
+</div>
+</div>
+
+</body>
+</html>

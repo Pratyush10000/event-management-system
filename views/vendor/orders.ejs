@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vendor Orders</title>
+
+<style>
+body{
+   margin:0;
+   font-family:'Segoe UI',sans-serif;
+   background:#f4f6f9;
+}
+
+.container{
+   width:85%;
+   margin:60px auto;
+}
+
+.panel{
+   background:white;
+   padding:40px;
+   border-radius:16px;
+   box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.top{
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+   margin-bottom:30px;
+}
+
+h2{
+   margin:0;
+   color:#1f2937;
+}
+
+.back{
+   text-decoration:none;
+   color:#2563eb;
+   font-size:14px;
+}
+
+.order-card{
+   background:#f9fafb;
+   padding:20px;
+   border-radius:14px;
+   margin-bottom:20px;
+   box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+.order-card p{
+   margin:5px 0;
+   color:#374151;
+}
+
+.status-badge{
+   padding:4px 10px;
+   border-radius:6px;
+   font-size:12px;
+   font-weight:bold;
+   color:white;
+}
+
+.Received{ background:#2563eb; }
+.Preparing{ background:#f59e0b; }
+["Out for Delivery"]{ background:#7c3aed; }
+.Delivered{ background:#16a34a; }
+.Cancelled{ background:#dc2626; }
+
+select{
+   width:100%;
+   padding:8px;
+   margin-top:10px;
+   border-radius:8px;
+   border:1px solid #ddd;
+}
+
+button{
+   width:100%;
+   padding:8px;
+   margin-top:10px;
+   background:#2563eb;
+   color:white;
+   border:none;
+   border-radius:8px;
+   font-weight:bold;
+   cursor:pointer;
+   transition:0.3s;
+}
+
+button:hover{
+   opacity:0.9;
+   transform:translateY(-2px);
+}
+
+.empty{
+   color:#6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="panel">
+
+   <div class="top">
+      <h2>Vendor Orders</h2>
+      <a href="/vendor/dashboard" class="back">Back</a>
+   </div>
+
+   <% if(orders.length === 0){ %>
+
+      <p class="empty">No orders yet.</p>
+
+   <% } else { %>
+
+      <% orders.forEach(function(order){ %>
+
+         <div class="order-card">
+
+            <p><strong>Customer:</strong> <%= order.userId.name %></p>
+            <p><strong>Product:</strong> <%= order.productId.name %></p>
+            <p><strong>Quantity:</strong> <%= order.quantity %></p>
+
+            <p>
+               <strong>Status:</strong>
+               <span class="status-badge <%= order.status %>">
+                  <%= order.status %>
+               </span>
+            </p>
+
+            <form method="POST" action="/vendor/orders/update/<%= order._id %>">
+
+               <select name="status" required>
+
+                  <option value="Received" <%= order.status === "Received" ? "selected" : "" %>>Received</option>
+
+                  <option value="Preparing" <%= order.status === "Preparing" ? "selected" : "" %>>Preparing</option>
+
+                  <option value="Out for Delivery" <%= order.status === "Out for Delivery" ? "selected" : "" %>>Out for Delivery</option>
+
+                  <option value="Delivered" <%= order.status === "Delivered" ? "selected" : "" %>>Delivered</option>
+
+               </select>
+
+               <button type="submit">Update Status</button>
+
+            </form>
+
+         </div>
+
+      <% }) %>
+
+   <% } %>
+
+</div>
+</div>
+
+</body>
+</html>
