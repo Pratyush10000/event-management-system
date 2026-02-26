@@ -1,5 +1,7 @@
 🎉 Event Management System (MERN Stack)
 
+DEPLOYED LINK:  🔗 **Live Demo:** https://event-management-system-rqqo.onrender.com/
+
 A full-featured Event Management System built using the MERN stack with role-based authentication, vendor management, membership lifecycle handling, cart functionality, and secure admin controls.
 
 This system supports three roles:
@@ -161,25 +163,10 @@ CSS
 event-management-system/
 │
 ├── models/
-│ ├── User.js
-│ ├── Vendor.js
-│ ├── Product.js
-│ ├── Cart.js
-│ ├── Order.js
-│ └── Membership.js
-│
 ├── routes/
-│ ├── authRoutes.js
-│ ├── adminRoutes.js
-│ ├── vendorRoutes.js
-│ └── userRoutes.js
-│
 ├── middleware/
-│ ├── authMiddleware.js
-│ └── roleMiddleware.js
-│
 ├── views/
-│
+├── public/
 ├── server.js
 └── README.md
 
